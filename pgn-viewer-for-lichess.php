@@ -3,6 +3,9 @@
 Plugin Name: pgn-viewer-for-lichess
 Description: Shortcode to embed Lichess PGN Viewer into WordPress
 Version: 1.1.2
+Requires at least: 4.6
+Requires PHP: 7.4
+Text Domain: pgn-viewer-for-lichess
 Author: mliebelt
 License: GPL-3.0-or-later
 */

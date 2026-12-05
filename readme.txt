@@ -1,9 +1,9 @@
 === pgn-viewer-for-lichess ===
 Contributors: mliebelt
-Donate link:
 Tags: chess, pgn, lichess
 Requires at least: 4.6
-Tested up to: 7.0
+Tested up to: 7.1
+Requires PHP: 7.4
 Stable tag: 1.1.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -77,36 +77,38 @@ Have a look at the GitHub repository https://github.com/mliebelt/pgn-viewer-for-
 
 == Changelog ==
 
-= 1.1.2
+= 1.1.2 =
 
 * Updated bundled lichess-pgn-viewer to 2.7.3 (JS and CSS), updated build tooling.
+* Fix: viewer CSS is now scoped to `.lpv`, so it no longer interferes with other chess plugins on the same page.
+* Fix: missing unit in `--controls-height` when `showcontrols=false`.
 
-= 1.1.0
+= 1.1.0 =
 
 * Added block editor with all possible attributes as widgets.
 
-= 1.0.5
+= 1.0.5 =
 
 * Added themes solarizeddark and solarizedlight.
 
-= 1.0.4
+= 1.0.4 =
 
 * Renamed the plugin to meet the requirements of WordPress.
 
-= 1.0.3
+= 1.0.3 =
 
 * Added (light) theme to the configuration, to allow users to have a more light visual representation.
 
-= 1.0.2
+= 1.0.2 =
 
 * Added some more attributes for ocnfiguration: fen, showclocks, showmoves, showcontrols, scrolltomove, keyboardtomove
 * Some documentation, more boardstyles: green, blue, wood, metal, newspaper.
 
-= 1.0.1
+= 1.0.1 =
 
 * Fixed problem with influences to PgnViewerJS-WP (my other chessground-based plugin)
 * Try to get PGN as good as possible.
 
-= 1.0.0
+= 1.0.0 =
 
 * First working version, with some flaws. Not published.

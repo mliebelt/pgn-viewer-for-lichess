@@ -14,13 +14,15 @@
     "esbuild": "^0.28.2",
     "mkdirp": "^3.0.1",
     "path-parse": ">=1.0.7",
+    "postcss": "^8.5.34",
     "rimraf": "^6.1.4"
   },
   "scripts": {
     "start": "wp-env start",
     "stop": "wp-env stop",
-    "bundle": "node scripts/bundle-viewer.js",
+    "bundle": "node scripts/bundle-viewer.js && node scripts/build-css.js",
     "build": "wp-scripts build && mv build/index.js js/index.js && npm run bundle",
-    "release": "node scripts/create-release.js"
+    "check-version": "node scripts/check-version.js",
+    "release": "node scripts/check-version.js && node scripts/create-release.js"
   }
 }
