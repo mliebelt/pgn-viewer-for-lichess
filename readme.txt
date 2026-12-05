@@ -3,8 +3,8 @@ Contributors: mliebelt
 Donate link:
 Tags: chess, pgn, lichess
 Requires at least: 4.6
-Tested up to: 6.8
-Stable tag: 1.1.1
+Tested up to: 7.0
+Stable tag: 1.1.2
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Have a look at the GitHub repository https://github.com/mliebelt/pgn-viewer-for-
 5. Result of that block editor saved then.
 
 == Changelog ==
+
+= 1.1.2
+
+* Updated bundled lichess-pgn-viewer to 2.7.3 (JS and CSS), updated build tooling.
 
 = 1.1.0
 
