@@ -97,3 +97,10 @@
 .lpv__board .cg-wrap coords.files {
   transform: translate(-8px, -8px);
 }
+
+/* Workaround #11: lichess-pgn-viewer 2.7.x sets `--controls-height: 0` without a unit,
+   which makes calc(100vh - var(--controls-height)) invalid and collapses the board
+   when showcontrols=false. Remove when fixed upstream. */
+.lpv--controls-false {
+  --controls-height: 0em;
+}
