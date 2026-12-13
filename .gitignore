@@ -132,3 +132,4 @@ dist
 *.zip
 build
 .idea
+.wp-env.override.json

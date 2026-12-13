@@ -2,7 +2,7 @@
 /*
 Plugin Name: pgn-viewer-for-lichess
 Description: Shortcode to embed Lichess PGN Viewer into WordPress
-Version: 1.1.2
+Version: 1.1.3
 Requires at least: 4.6
 Requires PHP: 7.4
 Text Domain: pgn-viewer-for-lichess
@@ -13,7 +13,7 @@ License: GPL-3.0-or-later
 /* Reocmmendation of WordPress plugin team */
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-define('LPGNV_VERSION', '1.1.2'); // Define constant at the top of your file
+define('LPGNV_VERSION', '1.1.3'); // Define constant at the top of your file
 
 function lpgnv_enqueue_scripts() {
     wp_enqueue_script('lichess-pgn-viewer', plugin_dir_url(__FILE__) . 'js/lichess-pgn-viewer.js', array(), LPGNV_VERSION, true);
@@ -21,18 +21,25 @@ function lpgnv_enqueue_scripts() {
     wp_enqueue_style('lichess-pgn-viewer-custom', plugin_dir_url(__FILE__) . 'css/lichess-pgn-viewer-custom.css', array(), LPGNV_VERSION);
 }
 
+// Register (not enqueue) the editor assets. They are attached to the block in lpgnv_register_block(),
+// so WordPress loads them where the block editor needs them, also inside the iframe editor.
 function lpgnv_block_assets() {
-    wp_enqueue_style(
+    wp_register_style(
         'lpgnv-editor-style',
         plugins_url('css/editor.css', __FILE__),
         array(),
         LPGNV_VERSION
     );
 
-    wp_enqueue_script(
+    $deps = array('wp-blocks', 'wp-i18n', 'wp-element', 'wp-block-editor', 'wp-components');
+    // js/index.js is built with the automatic JSX runtime (see build/index.asset.php), available since WP 6.6.
+    if (wp_script_is('react-jsx-runtime', 'registered')) {
+        $deps[] = 'react-jsx-runtime';
+    }
+    wp_register_script(
         'lpgnv-editor',
         plugins_url('js/index.js', __FILE__),
-        array('wp-blocks', 'wp-i18n', 'wp-element', 'wp-editor', 'wp-components'),
+        $deps,
         LPGNV_VERSION,
         true
     );
@@ -114,12 +121,14 @@ function lpgnv_shortcode($atts, $content = null) {
     $theme = isset($atts['theme']) ? $atts['theme'] : 'dark';
     $theme_class = 'lpv-theme-' . sanitize_html_class($theme);
 
+    // The config (with the PGN) is written into an inline <script>. JSON_HEX_TAG / JSON_HEX_AMP encode
+    // < > & so that a PGN containing </script> cannot end the script element (stored XSS).
     $output = "<div id='$id' class='lpv{$boardClass} {$theme_class}'></div>";
     $output .= "<script>
     document.addEventListener('DOMContentLoaded', function() {
         if (typeof LichessPgnViewer !== 'undefined') {
             var viewer = LichessPgnViewer.default || LichessPgnViewer;
-            viewer(document.getElementById('$id'), " . wp_json_encode($config, JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ");
+            viewer(document.getElementById('$id'), " . wp_json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) . ");
         } else {
             console.error('LichessPgnViewer is not defined');
         }
@@ -130,13 +139,14 @@ function lpgnv_shortcode($atts, $content = null) {
 }
 add_shortcode('lpgnv', 'lpgnv_shortcode');
 
-add_action('enqueue_block_editor_assets', 'lpgnv_block_assets');
-
 // Register the block
 function lpgnv_register_block() {
     if (function_exists('register_block_type')) {
+        lpgnv_block_assets();
         register_block_type('lichess-pgn-viewer/block-editor', array(
+            'api_version' => 3,
             'editor_script' => 'lpgnv-editor',
+            'editor_style' => 'lpgnv-editor-style',
             'render_callback' => 'lpgnv_render_block'
         ));
     }

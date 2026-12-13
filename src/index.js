@@ -6,6 +6,7 @@ const { useBlockProps } = wp.blockEditor;
 
 // Register the block
 registerBlockType("lichess-pgn-viewer/block-editor", {
+  apiVersion: 3,
   title: __("PGN Viewer for Lichess", "lichess-pgn-viewer"),
   icon: "chess",
   category: "widgets",

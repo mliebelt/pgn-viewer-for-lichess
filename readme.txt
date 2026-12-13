@@ -2,9 +2,9 @@
 Contributors: mliebelt
 Tags: chess, pgn, lichess
 Requires at least: 4.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,12 @@ Have a look at the GitHub repository https://github.com/mliebelt/pgn-viewer-for-
 5. Result of that block editor saved then.
 
 == Changelog ==
+
+= 1.1.3 =
+
+* Security: escape the PGN and viewer settings in the page output.
+* Block editor: block uses API version 3 (removes the deprecation warning since WordPress 6.9, works in the iframe editor); editor styles and script dependencies are registered with the block.
+* Tested with WordPress 6.9.12, 7.0.9, 7.1.5 and 7.2.
 
 = 1.1.2 =
 
